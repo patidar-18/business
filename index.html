@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>फ्लाई ऐश ईंट</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#eceff0; --surface:#ffffff; --fg:#1d2427; --muted:#5a666b; --line:#d4dadc;
+  --accent:#b3432a; --accent-ink:#ffffff; --accent-soft:#f6e3de;
+  --font:'Mukta','Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#14191b; --surface:#1d2427; --fg:#e7ecee; --muted:#9aa7ac; --line:#323c3f;
+  --accent:#e0694c; --accent-ink:#1a0d09; --accent-soft:#3a221c; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:6px;background:var(--accent);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:2px;padding:6px;flex:none}
+.logo i{background:var(--accent-ink);opacity:.9;border-radius:1px}
+.logo i:nth-child(3n){grid-column:span 2}
+.brandname{font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.15;margin:0;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:1.2rem;margin:0 0 12px;font-weight:800}
+h3{font-size:.95rem;margin:0;font-weight:700}
+.hero{display:flex;flex-direction:column;gap:12px;padding:28px 20px;border-radius:12px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent)}
+.hero p{margin:0;font-size:1.1rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.sub{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.prod{padding:14px;border-radius:8px;background:var(--bg);min-width:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 14px;padding:0;list-style:none}
+.steps li{padding:12px;border-radius:8px;background:var(--bg);font-weight:600;min-width:0}
+.steps li span{display:block;font-weight:400;color:var(--muted);font-size:.88rem}
+.item{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.pts{font-weight:800;font-size:1.15rem;color:var(--accent);white-space:nowrap}
+.phone{font-size:1.4rem;font-weight:800;overflow-wrap:anywhere}
+.btn{display:inline-block;margin-top:10px;font:inherit;font-weight:700;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="brandname" id="brandName"></span></header>
+  <section class="hero" id="hero"></section>
+  <section class="card" id="prodSection" hidden><h2>हमारे उत्पाद</h2><div class="grid2" id="prodList"></div></section>
+  <section class="card" id="rewardSection"></section>
+  <section class="card" id="contactSection" hidden></section>
+</div>
+
+<script>
+/* ============================================================
+   यहाँ अपनी जानकारी भरिए। सिर्फ "..." के अंदर का लिखा बदलें।
+   ============================================================ */
+var SITE = {
+  name: "फ्लाई ऐश ईंट",                       // बिज़नेस का नाम
+  tagline: "फ्लाई ऐश ईंटें, ट्रॉली में सीधे आपकी साइट पर",
+  about: "",                                   // हमारे बारे में 1-2 लाइन
+  phone: "",                                   // फोन नंबर
+  whatsapp: "",                                // WhatsApp नंबर देश कोड के साथ, बिना + के, जैसे 919876543210
+  address: "",                                 // पता
+  products: [
+    // { name: "फ्लाई ऐश ईंट", desc: "यहाँ छोटा विवरण" },
+  ],
+  rewards: {
+    perTrolley: 10,                            // हर ट्रॉली पर पॉइंट
+    cycleMonths: 4,                            // हर कितने महीने में गिफ्ट
+    tiers: [
+      { points: 100, gift: "" },               // गिफ्ट का नाम यहाँ लिखें
+      { points: 200, gift: "" }
+    ]
+  }
+};
+/* ============================================================ */
+
+(function(){
+  function h(tag, attrs){
+    var el=document.createElement(tag);
+    if(attrs)for(var k in attrs){ if(k==="text")el.textContent=attrs[k]; else if(k==="class")el.className=attrs[k]; else el.setAttribute(k,attrs[k]); }
+    for(var i=2;i<arguments.length;i++){var c=arguments[i]; if(c)el.appendChild(c);}
+    return el;
+  }
+  var $=function(id){return document.getElementById(id)};
+  document.title=SITE.name;
+  $("brandName").textContent=SITE.name;
+
+  var hero=$("hero");
+  hero.appendChild(h("h1",{text:SITE.name}));
+  if(SITE.tagline)hero.appendChild(h("p",{text:SITE.tagline}));
+  if(SITE.about)hero.appendChild(h("div",{class:"sub",text:SITE.about}));
+
+  var prods=(SITE.products||[]).filter(function(p){return p&&p.name});
+  if(prods.length){
+    $("prodSection").hidden=false;
+    prods.forEach(function(p){$("prodList").appendChild(h("div",{class:"prod"},h("h3",{text:p.name}),p.desc?h("div",{class:"sub",text:p.desc}):null))});
+  }
+
+  var R=SITE.rewards, rs=$("rewardSection");
+  rs.appendChild(h("h2",{text:"ठेकेदार और इंजीनियर रिवॉर्ड्स"}));
+  var ul=h("ul",{class:"steps"},
+    h("li",{text:"1. हमसे जुड़ें"},h("span",{text:"नीचे दिए नंबर पर संपर्क करके अपना नाम दर्ज कराएँ।"})),
+    h("li",{text:"2. हर ट्रॉली पर पॉइंट"},h("span",{text:"आपकी साइट पर हर ट्रॉली की डिलीवरी पर "+R.perTrolley+" पॉइंट जुड़ेंगे।"})),
+    h("li",{text:"3. पॉइंट पर गिफ्ट"},h("span",{text:"नीचे दी गई सीढ़ियों पर गिफ्ट, हर "+R.cycleMonths+" महीने में।"})));
+  rs.appendChild(ul);
+  (R.tiers||[]).filter(function(t){return t.points>0}).sort(function(a,b){return a.points-b.points}).forEach(function(t){
+    rs.appendChild(h("div",{class:"item"},h("h3",{text:t.gift||"गिफ्ट जल्द बताया जाएगा"}),h("div",{class:"pts",text:t.points+" पॉइंट"})));
+  });
+
+  if(SITE.phone||SITE.address||SITE.whatsapp){
+    var cs=$("contactSection");cs.hidden=false;
+    cs.appendChild(h("h2",{text:"संपर्क"}));
+    if(SITE.phone)cs.appendChild(h("div",{class:"phone",text:SITE.phone}));
+    if(SITE.address)cs.appendChild(h("div",{class:"sub",text:SITE.address}));
+    if(SITE.whatsapp)cs.appendChild(h("a",{class:"btn",href:"https://wa.me/"+encodeURIComponent(SITE.whatsapp),text:"WhatsApp पर बात करें"}));
+  }
+})();
+</script>
+</body>
+</html>
